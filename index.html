@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remy's Kitchen Masterclass - Premium Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated background particles */
+        .bg-particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: floatParticle linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) scale(1); opacity: 0; }
+        }
+
+        .game-container {
+            background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 30px;
+            box-shadow: 
+                0 30px 90px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+                0 0 50px rgba(118, 75, 162, 0.3);
+            max-width: 950px;
+            width: 100%;
+            max-height: 95vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 25px;
+            position: relative;
+            border: 6px solid;
+            border-image: linear-gradient(135deg, #ff6b35, #f7931e, #ffd700) 1;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Custom scrollbar */
+        .game-container::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .game-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .game-container::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            border-radius: 10px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .logo-container {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .chef-hat {
+            font-size: 4em;
+            animation: chefFloat 3s ease-in-out infinite;
+            filter: drop-shadow(0 5px 15px rgba(255, 107, 53, 0.4));
+        }
+
+        @keyframes chefFloat {
+            0%, 100% { transform: translateY(0px) rotate(-5deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        .header h1 {
+            font-family: 'Pacifico', cursive;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 30%, #ffd700 60%, #ff6b35 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.8em;
+            margin-bottom: 8px;
+            animation: gradientShift 3s ease infinite;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.2));
+            letter-spacing: 1px;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #666;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        .stats-panel {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            padding: 18px 12px;
+            border-radius: 18px;
+            box-shadow: 
+                0 8px 25px rgba(255, 107, 53, 0.4),
+                0 0 0 3px rgba(255, 255, 255, 0.2) inset;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 12px 35px rgba(255, 107, 53, 0.6),
+                0 0 0 3px rgba(255, 255, 255, 0.3) inset;
+        }
+
+        .stat-card.pulse-effect {
+            animation: statPulse 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+        }
+
+        @keyframes statPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); box-shadow: 0 15px 40px rgba(255, 107, 53, 0.8); }
+        }
+
+        .stat-icon {
+            font-size: 2.2em;
+            margin-bottom: 5px;
+            display: block;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        .stat-label {
+            font-size: 0.85em;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            color: white;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .game-area {
+            position: relative;
+            height: 420px;
+            background: 
+                linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0.05) 100%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900"><defs><linearGradient id="floor" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:%23b8956a;stop-opacity:1" /><stop offset="100%" style="stop-color:%239d7a54;stop-opacity:1" /></linearGradient><linearGradient id="wall" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:%23f5e6d3;stop-opacity:1" /><stop offset="100%" style="stop-color:%23d4c4b0;stop-opacity:1" /></linearGradient><filter id="shadow"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-opacity="0.3"/></filter></defs><rect width="1400" height="900" fill="url(%23wall)"/><rect y="650" width="1400" height="250" fill="url(%23floor)"/><g filter="url(%23shadow)"><rect x="80" y="80" width="380" height="480" rx="20" fill="%23e8e8e8" stroke="%23999" stroke-width="10"/><rect x="100" y="100" width="340" height="240" fill="%23333"/><circle cx="400" cy="480" r="35" fill="%23444"/><circle cx="400" cy="480" r="25" fill="%23666"/></g><g filter="url(%23shadow)"><rect x="900" y="120" width="420" height="400" rx="15" fill="%23f0e5d8" stroke="%23a89080" stroke-width="8"/><rect x="930" y="200" width="150" height="180" fill="%23fff" stroke="%23ccc" stroke-width="4"/><rect x="1140" y="200" width="150" height="180" fill="%23fff" stroke="%23ccc" stroke-width="4"/><circle cx="1015" cy="460" r="20" fill="%23c0c0c0"/><circle cx="1215" cy="460" r="20" fill="%23c0c0c0"/></g><g filter="url(%23shadow)"><rect x="50" y="600" width="250" height="60" rx="10" fill="%238b6f47"/><rect x="350" y="550" width="200" height="120" rx="10" fill="%238b6f47"/></g><g filter="url(%23shadow)"><ellipse cx="1150" cy="650" rx="60" ry="50" fill="%23ff6b35"/><ellipse cx="1150" cy="650" rx="50" ry="40" fill="%23ff8c42"/><ellipse cx="1150" cy="645" rx="35" ry="28" fill="%23ffa500"/><ellipse cx="1145" cy="640" rx="20" ry="15" fill="%23ffd700" opacity="0.8"/></g><rect x="600" y="20" width="180" height="15" rx="7" fill="%23d4c4b0"/><circle cx="615" cy="27" r="8" fill="%23ff6b35"/><circle cx="645" cy="27" r="8" fill="%23ffd700"/><circle cx="675" cy="27" r="8" fill="%2328a745"/></svg>');
+            background-size: cover;
+            background-position: center;
+            border: 6px solid;
+            border-image: linear-gradient(135deg, #ff6b35, #f7931e, #ffd700) 1;
+            border-radius: 25px;
+            overflow: hidden;
+            margin-bottom: 18px;
+            box-shadow: 
+                inset 0 5px 30px rgba(0, 0, 0, 0.2),
+                0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .remy {
+            position: absolute;
+            bottom: 110px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: left 0.08s ease-out;
+            z-index: 10;
+        }
+
+        .remy-body {
+            font-size: 4.5em;
+            filter: drop-shadow(5px 5px 12px rgba(0, 0, 0, 0.5));
+            animation: remyBounce 0.6s ease-in-out infinite alternate;
+        }
+
+        @keyframes remyBounce {
+            from { transform: translateY(0px) scale(1); }
+            to { transform: translateY(-8px) scale(1.05); }
+        }
+
+        .cooking-pot {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            transition: left 0.08s ease-out;
+            z-index: 9;
+        }
+
+        .pot-icon {
+            font-size: 5.5em;
+            filter: drop-shadow(4px 4px 10px rgba(0, 0, 0, 0.5));
+            animation: potBubble 1.5s ease-in-out infinite;
+        }
+
+        @keyframes potBubble {
+            0%, 100% { transform: scale(1) translateY(0); }
+            25% { transform: scale(1.03) translateY(-3px); }
+            50% { transform: scale(0.98) translateY(2px); }
+            75% { transform: scale(1.02) translateY(-2px); }
+        }
+
+        .pot-label {
+            font-size: 0.95em;
+            color: #fff;
+            background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.5));
+            padding: 6px 14px;
+            border-radius: 25px;
+            margin-top: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .ingredients-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .ingredient {
+            position: absolute;
+            font-size: 3.2em;
+            animation: fall linear;
+            cursor: default;
+            filter: drop-shadow(4px 4px 8px rgba(0, 0, 0, 0.4));
+            transition: all 0.2s ease;
+        }
+
+        .ingredient.good {
+            animation: fall linear, ingredientSpin 2s linear infinite;
+        }
+
+        @keyframes ingredientSpin {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(90deg) scale(1.1); }
+            50% { transform: rotate(180deg) scale(1); }
+            75% { transform: rotate(270deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        .ingredient.fire {
+            animation: fall linear, fireIntense 0.2s ease-in-out infinite;
+            font-size: 3.8em;
+            filter: drop-shadow(0 0 20px rgba(255, 69, 0, 1));
+        }
+
+        @keyframes fireIntense {
+            0%, 100% { transform: scale(1) rotate(-2deg); filter: drop-shadow(0 0 20px rgba(255, 69, 0, 1)) hue-rotate(0deg); }
+            25% { transform: scale(1.15) rotate(2deg); filter: drop-shadow(0 0 25px rgba(255, 0, 0, 1)) hue-rotate(10deg); }
+            50% { transform: scale(0.95) rotate(-1deg); filter: drop-shadow(0 0 15px rgba(255, 140, 0, 1)) hue-rotate(-10deg); }
+            75% { transform: scale(1.1) rotate(3deg); filter: drop-shadow(0 0 22px rgba(255, 50, 0, 1)) hue-rotate(5deg); }
+        }
+
+        @keyframes fall {
+            from { top: -100px; opacity: 0; }
+            5% { opacity: 1; }
+            95% { opacity: 1; }
+            to { top: 105%; opacity: 0; }
+        }
+
+        .particle-system {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        .particle-gold {
+            background: radial-gradient(circle, #ffd700 0%, transparent 70%);
+            animation: particleExplode 1s ease-out forwards;
+        }
+
+        .particle-fire {
+            background: radial-gradient(circle, #ff4500 0%, transparent 70%);
+            animation: particleExplode 0.6s ease-out forwards;
+        }
+
+        @keyframes particleExplode {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+        }
+
+        .floating-text {
+            position: absolute;
+            font-size: 2.5em;
+            font-weight: 900;
+            animation: floatUpText 1.2s ease-out forwards;
+            pointer-events: none;
+            z-index: 100;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+        }
+
+        .floating-text.good {
+            color: #28a745;
+        }
+
+        .floating-text.combo {
+            background: linear-gradient(135deg, #ffd700, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 3em;
+        }
+
+        @keyframes floatUpText {
+            0% { transform: translateY(0) scale(0.5); opacity: 0; }
+            20% { opacity: 1; transform: translateY(-20px) scale(1); }
+            100% { transform: translateY(-120px) scale(1.3); opacity: 0; }
+        }
+
+        .combo-banner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: linear-gradient(135deg, #ffd700 0%, #ff6b35 100%);
+            padding: 30px 50px;
+            border-radius: 25px;
+            font-size: 3.5em;
+            font-weight: 900;
+            color: white;
+            text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 15px 50px rgba(255, 215, 0, 0.6);
+            z-index: 200;
+            animation: comboBannerAppear 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+            border: 5px solid white;
+        }
+
+        @keyframes comboBannerAppear {
+            0% { transform: translate(-50%, -50%) scale(0) rotate(-15deg); opacity: 0; }
+            50% { transform: translate(-50%, -50%) scale(1.2) rotate(5deg); }
+            100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .info-bar {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            padding: 15px;
+            border-radius: 18px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        .difficulty-badge {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            color: white;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            backdrop-filter: blur(10px);
+        }
+
+        .level-display {
+            font-size: 1.2em;
+            color: white;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .instructions {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffe9b3 100%);
+            padding: 18px;
+            border-radius: 20px;
+            border: 4px solid #ffc107;
+            margin-bottom: 18px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(255, 193, 7, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .instructions::before {
+            content: '✨';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 2em;
+            animation: sparkleRotate 3s linear infinite;
+        }
+
+        .instructions::after {
+            content: '✨';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 2em;
+            animation: sparkleRotate 3s linear infinite reverse;
+        }
+
+        @keyframes sparkleRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .instructions p {
+            margin: 8px 0;
+            color: #856404;
+            font-size: 1.05em;
+            font-weight: 600;
+        }
+
+        .instructions strong {
+            color: #ff6b35;
+            font-size: 1.15em;
+        }
+
+        .fire-warning {
+            color: #dc3545;
+            font-weight: 900;
+            font-size: 1.1em;
+            animation: dangerPulse 1.5s ease-in-out infinite;
+            text-transform: uppercase;
+        }
+
+        @keyframes dangerPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+
+        .start-btn, #restart-btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            font-size: 1.8em;
+            font-weight: 900;
+            color: white;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 50%, #ffd700 100%);
+            background-size: 200% auto;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 
+                0 10px 30px rgba(255, 107, 53, 0.5),
+                0 0 0 4px rgba(255, 255, 255, 0.3) inset;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-btn::before, #restart-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            transition: left 0.5s;
+        }
+
+        .start-btn:hover::before, #restart-btn:hover::before {
+            left: 100%;
+        }
+
+        .start-btn:hover, #restart-btn:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 
+                0 15px 40px rgba(255, 107, 53, 0.7),
+                0 0 0 5px rgba(255, 255, 255, 0.4) inset;
+            background-position: 100% center;
+        }
+
+        .start-btn:active, #restart-btn:active {
+            transform: translateY(-2px) scale(0.98);
+        }
+
+        .game-over {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 45px;
+            border-radius: 30px;
+            box-shadow: 
+                0 30px 90px rgba(0, 0, 0, 0.7),
+                0 0 0 6px rgba(255, 107, 53, 0.3) inset;
+            text-align: center;
+            display: none;
+            z-index: 1000;
+            border: 6px solid;
+            border-image: linear-gradient(135deg, #ff6b35, #f7931e, #ffd700) 1;
+            min-width: 500px;
+            max-width: 90%;
+            animation: gameOverAppear 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes gameOverAppear {
+            0% { transform: translate(-50%, -50%) scale(0.3) rotate(-10deg); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .game-over.show {
+            display: block;
+        }
+
+        .game-over h2 {
+            font-family: 'Pacifico', cursive;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 50%, #ffd700 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 3.2em;
+            margin-bottom: 25px;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        .star-rating {
+            font-size: 3em;
+            margin: 25px 0;
+            animation: starTwinkle 1s ease-in-out infinite;
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 5px rgba(255, 193, 7, 0.5)); }
+            50% { transform: scale(1.1); filter: drop-shadow(0 0 15px rgba(255, 193, 7, 1)); }
+        }
+
+        .message {
+            font-size: 1.4em;
+            color: #495057;
+            margin: 25px 0;
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        .scorecard {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            border-radius: 25px;
+            margin: 30px 0;
+            border: 4px solid #ff6b35;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .scorecard-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 18px 0;
+            font-size: 1.5em;
+            padding: 18px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .scorecard-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .scorecard-label {
+            color: #495057;
+            font-weight: 700;
+        }
+
+        .scorecard-value {
+            color: #ff6b35;
+            font-weight: 900;
+            font-size: 1.4em;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2em; }
+            .stats-panel { grid-template-columns: 1fr; gap: 10px; }
+            .stat-card { padding: 15px; }
+            .game-area { height: 350px; }
+            .remy-body { font-size: 3.5em; }
+            .pot-icon { font-size: 4em; }
+            .ingredient { font-size: 2.5em; }
+            .ingredient.fire { font-size: 2.8em; }
+            .game-over { min-width: 90%; padding: 30px; }
+            .scorecard-item { font-size: 1.2em; }
+            .game-container { max-height: 98vh; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <div class="logo-container">
+                <div class="chef-hat">👨‍🍳</div>
+            </div>
+            <h1>Remy's Kitchen</h1>
+            <div class="subtitle">Master Chef Challenge</div>
+        </div>
+
+        <div class="stats-panel">
+            <div class="stat-card" id="score-card">
+                <span class="stat-icon">🏆</span>
+                <div class="stat-label">Score</div>
+                <div class="stat-value" id="score">0</div>
+            </div>
+            <div class="stat-card" id="combo-card">
+                <span class="stat-icon">⚡</span>
+                <div class="stat-label">Combo</div>
+                <div class="stat-value">x<span id="combo">1</span></div>
+            </div>
+            <div class="stat-card" id="timer-card">
+                <span class="stat-icon">⏰</span>
+                <div class="stat-label">Time</div>
+                <div class="stat-value"><span id="timer">60</span>s</div>
+            </div>
+        </div>
+
+        <div class="info-bar">
+            <div class="level-display">
+                <span>🎯</span>
+                <span>Level <span id="level">1</span></span>
+            </div>
+            <div class="difficulty-badge">
+                <span id="difficulty">Normal Mode</span>
+            </div>
+        </div>
+
+        <div class="game-area" id="game-area">
+            <div class="remy" id="remy">
+                <div class="remy-body">🐀</div>
+            </div>
+            
+            <div class="ingredients-container" id="ingredients-container"></div>
+            
+            <div class="cooking-pot" id="cooking-pot">
+                <div class="pot-icon">🍲</div>
+                <div class="pot-label">Catch Zone!</div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <p>🎮 <strong>← → Arrow Keys</strong> or <strong>A / D</strong> to move Remy</p>
+            <p>✨ Build <strong>COMBOS</strong> for massive bonus points!</p>
+            <p class="fire-warning">🔥 Beware! Fires are everywhere! 🔥</p>
+        </div>
+
+        <div class="game-over" id="game-over">
+            <h2 id="game-over-title">Cooking Complete!</h2>
+            <div class="star-rating" id="star-rating"></div>
+            <div class="message" id="message"></div>
+            <div class="scorecard">
+                <div class="scorecard-item">
+                    <span class="scorecard-label">🏆 Final Score</span>
+                    <span class="scorecard-value" id="final-score">0</span>
+                </div>
+                <div class="scorecard-item">
+                    <span class="scorecard-label">🍅 Ingredients</span>
+                    <span class="scorecard-value" id="ingredients-caught">0</span>
+                </div>
+                <div class="scorecard-item">
+                    <span class="scorecard-label">⚡ Max Combo</span>
+                    <span class="scorecard-value" id="max-combo">x1</span>
+                </div>
+                <div class="scorecard-item">
+                    <span class="scorecard-label">🎯 Level Reached</span>
+                    <span class="scorecard-value" id="level-reached">1</span>
+                </div>
+                <div class="scorecard-item">
+                    <span class="scorecard-label">⏱️ Time Survived</span>
+                    <span class="scorecard-value" id="time-played">0s</span>
+                </div>
+            </div>
+            <button id="restart-btn">🔄 Play Again</button>
+        </div>
+
+        <button class="start-btn" id="start-btn">🚀 Start Cooking!</button>
+    </div>
+
+    <script>
+        // Game state
+        let score = 0;
+        let timeLeft = 60;
+        let gameActive = false;
+        let remyPosition = 50;
+        let ingredientsCaught = 0;
+        let combo = 1;
+        let maxCombo = 1;
+        let level = 1;
+        let comboTimer = null;
+
+        // DOM elements
+        const remy = document.getElementById('remy');
+        const pot = document.getElementById('cooking-pot');
+        const ingredientsContainer = document.getElementById('ingredients-container');
+        const scoreDisplay = document.getElementById('score');
+        const comboDisplay = document.getElementById('combo');
+        const timerDisplay = document.getElementById('timer');
+        const levelDisplay = document.getElementById('level');
+        const difficultyDisplay = document.getElementById('difficulty');
+        const startBtn = document.getElementById('start-btn');
+        const gameOverScreen = document.getElementById('game-over');
+        const gameOverTitle = document.getElementById('game-over-title');
+        const gameArea = document.getElementById('game-area');
+        const scoreCard = document.getElementById('score-card');
+        const comboCard = document.getElementById('combo-card');
+
+        // Game intervals
+        let gameInterval, timerInterval, ingredientInterval;
+
+        // Ingredient types
+        const goodIngredients = ['🍅', '🧄', '🧅', '🥕', '🥔', '🌿', '🧈', '🧀', '🍄', '🥬', '🫑', '🥒', '🍆', '🥓', '🥖', '🥩', '🍗', '🦐'];
+
+        // Keyboard controls
+        const keys = { left: false, right: false };
+
+        // Background particles
+        function createBackgroundParticles() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'bg-particle';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.width = particle.style.height = (Math.random() * 60 + 20) + 'px';
+                    particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                    particle.style.animationDelay = Math.random() * 5 + 's';
+                    document.body.appendChild(particle);
+                    setTimeout(() => particle.remove(), 25000);
+                }, i * 200);
+            }
+        }
+
+        createBackgroundParticles();
+        setInterval(createBackgroundParticles, 20000);
+
+        // Event listeners
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = true;
+            if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = true;
+        });
+
+        document.addEventListener('keyup', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;
+            if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
+        });
+
+        startBtn.addEventListener('click', startGame);
+        document.getElementById('restart-btn').addEventListener('click', restartGame);
+
+        function moveRemy() {
+            if (!gameActive) return;
+            if (keys.left && remyPosition > 5) remyPosition -= 2.5;
+            if (keys.right && remyPosition < 95) remyPosition += 2.5;
+            remy.style.left = remyPosition + '%';
+            pot.style.left = remyPosition + '%';
+        }
+
+        function updateLevel() {
+            if (score >= 300 && level < 3) {
+                level = 3;
+                difficultyDisplay.textContent = 'Expert Mode';
+            } else if (score >= 150 && level < 2) {
+                level = 2;
+                difficultyDisplay.textContent = 'Hard Mode';
+            }
+            levelDisplay.textContent = level;
+        }
+
+        function updateCombo(increment = true) {
+            if (increment) combo++;
+            comboDisplay.textContent = combo;
+            if (combo > maxCombo) maxCombo = combo;
+            
+            if (combo > 1) {
+                comboCard.classList.add('pulse-effect');
+                setTimeout(() => comboCard.classList.remove('pulse-effect'), 400);
+            }
+        }
+
+        function resetCombo() {
+            combo = 1;
+            comboDisplay.textContent = combo;
+        }
+
+        function createParticleExplosion(x, y, type = 'gold', count = 16) {
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.className = `particle-system particle-${type}`;
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                
+                const angle = (Math.PI * 2 * i) / count;
+                const distance = 40 + Math.random() * 60;
+                particle.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+                particle.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+                
+                gameArea.appendChild(particle);
+                setTimeout(() => particle.remove(), 1000);
+            }
+        }
+
+        function showFloatingText(x, y, text, type = 'good') {
+            const floatingText = document.createElement('div');
+            floatingText.className = `floating-text ${type}`;
+            floatingText.textContent = text;
+            floatingText.style.left = x + 'px';
+            floatingText.style.top = y + 'px';
+            gameArea.appendChild(floatingText);
+            setTimeout(() => floatingText.remove(), 1200);
+        }
+
+        function showComboBanner(comboValue) {
+            if (comboValue < 5) return;
+            const banner = document.createElement('div');
+            banner.className = 'combo-banner';
+            banner.textContent = `${comboValue}X COMBO! 🔥`;
+            gameArea.appendChild(banner);
+            setTimeout(() => banner.remove(), 1500);
+        }
+
+        function createIngredient() {
+            if (!gameActive) return;
+            
+            const ingredient = document.createElement('div');
+            ingredient.className = 'ingredient';
+            
+            // Fire frequency increases with level
+            const fireChance = 0.25 + (level * 0.08);
+            const isBad = Math.random() < fireChance;
+            
+            if (isBad) {
+                ingredient.textContent = '🔥';
+                ingredient.dataset.type = 'bad';
+                ingredient.classList.add('fire');
+            } else {
+                ingredient.textContent = goodIngredients[Math.floor(Math.random() * goodIngredients.length)];
+                ingredient.dataset.type = 'good';
+                ingredient.classList.add('good');
+            }
+            
+            const randomX = Math.random() * 85 + 5;
+            ingredient.style.left = randomX + '%';
+            
+            const baseDuration = 2.8 - (level * 0.3);
+            const fallDuration = Math.random() * 1 + baseDuration;
+            ingredient.style.animationDuration = fallDuration + 's';
+            
+            ingredientsContainer.appendChild(ingredient);
+            
+            const collisionChecker = setInterval(() => {
+                if (!gameActive || !ingredient.parentElement) {
+                    clearInterval(collisionChecker);
+                    return;
+                }
+                
+                if (checkCollision(ingredient)) {
+                    clearInterval(collisionChecker);
+                    handleCatch(ingredient);
+                }
+                
+                const ingredientRect = ingredient.getBoundingClientRect();
+                const containerRect = ingredientsContainer.getBoundingClientRect();
+                if (ingredientRect.top > containerRect.bottom) {
+                    clearInterval(collisionChecker);
+                    if (ingredient.parentElement) ingredient.remove();
+                }
+            }, 50);
+        }
+
+        function checkCollision(ingredient) {
+            const ingredientRect = ingredient.getBoundingClientRect();
+            const potRect = pot.getBoundingClientRect();
+            return !(ingredientRect.right < potRect.left || 
+                     ingredientRect.left > potRect.right || 
+                     ingredientRect.bottom < potRect.top || 
+                     ingredientRect.top > potRect.bottom);
+        }
+
+        function handleCatch(ingredient) {
+            const isBad = ingredient.dataset.type === 'bad';
+            const rect = ingredient.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            
+            if (isBad) {
+                createParticleExplosion(x, y, 'fire', 24);
+                gameOverTitle.textContent = '🔥 Burned! 🔥';
+                setTimeout(() => gameOver(), 100);
+            } else {
+                const points = 10 * combo;
+                score += points;
+                ingredientsCaught++;
+                
+                scoreDisplay.textContent = score;
+                scoreCard.classList.add('pulse-effect');
+                setTimeout(() => scoreCard.classList.remove('pulse-effect'), 400);
+                
+                updateLevel();
+                updateCombo(true);
+                
+                if (combo > 4) showComboBanner(combo);
+                
+                createParticleExplosion(x, y, 'gold', 20);
+                showFloatingText(x, y, '+' + points, combo > 3 ? 'combo' : 'good');
+                
+                clearTimeout(comboTimer);
+                comboTimer = setTimeout(resetCombo, 2000);
+                
+                ingredient.remove();
+            }
+        }
+
+        function startGame() {
+            gameActive = true;
+            score = 0;
+            timeLeft = 60;
+            remyPosition = 50;
+            ingredientsCaught = 0;
+            combo = 1;
+            maxCombo = 1;
+            level = 1;
+            
+            scoreDisplay.textContent = score;
+            comboDisplay.textContent = combo;
+            timerDisplay.textContent = timeLeft;
+            levelDisplay.textContent = level;
+            difficultyDisplay.textContent = 'Normal Mode';
+            startBtn.classList.add('hidden');
+            gameOverScreen.classList.remove('show');
+            
+            remy.style.left = '50%';
+            pot.style.left = '50%';
+            ingredientsContainer.innerHTML = '';
+            
+            gameInterval = setInterval(moveRemy, 1000 / 60);
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                timerDisplay.textContent = timeLeft;
+                if (timeLeft <= 0) {
+                    gameOverTitle.textContent = "⏰ Time's Up! ⏰";
+                    gameOver();
+                }
+            }, 1000);
+            
+            const spawnRate = 700;
+            ingredientInterval = setInterval(createIngredient, spawnRate);
+            createIngredient();
+        }
+
+        function getStars(score) {
+            if (score >= 700) return '⭐⭐⭐⭐⭐';
+            if (score >= 500) return '⭐⭐⭐⭐';
+            if (score >= 300) return '⭐⭐⭐';
+            if (score >= 150) return '⭐⭐';
+            if (score >= 50) return '⭐';
+            return '🌟';
+        }
+
+        function getMessage(score) {
+            if (score >= 700) return '"Legendary! You are a Master Chef!" 👨‍🍳';
+            if (score >= 500) return '"Outstanding! Gusteau himself is impressed!" 🎉';
+            if (score >= 300) return '"Excellent! You survived the heat!" 🔥';
+            if (score >= 150) return '"Well done! You\'re learning fast!" 💪';
+            if (score >= 50) return '"Good effort! Keep practicing!" 📚';
+            return '"Don\'t give up! Every chef starts somewhere!" 🌱';
+        }
+
+        function gameOver() {
+            gameActive = false;
+            clearInterval(gameInterval);
+            clearInterval(timerInterval);
+            clearInterval(ingredientInterval);
+            clearTimeout(comboTimer);
+            
+            const timePlayed = 60 - timeLeft;
+            
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('ingredients-caught').textContent = ingredientsCaught;
+            document.getElementById('max-combo').textContent = 'x' + maxCombo;
+            document.getElementById('level-reached').textContent = level;
+            document.getElementById('time-played').textContent = timePlayed + 's';
+            document.getElementById('star-rating').textContent = getStars(score);
+            document.getElementById('message').textContent = getMessage(score);
+            
+            gameOverScreen.classList.add('show');
+            setTimeout(() => ingredientsContainer.innerHTML = '', 500);
+        }
+
+        function restartGame() {
+            gameOverScreen.classList.remove('show');
+            startBtn.classList.remove('hidden');
+            gameOverTitle.textContent = 'Cooking Complete!';
+            keys.left = false;
+            keys.right = false;
+        }
+    </script>
+</body>
+</html>
